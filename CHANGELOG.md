@@ -1,5 +1,11 @@
 # Release notes
 
+## 4.17.0
+
+- Use one Lens Ranking for 165 conferences and 76 journals. All 241 tiers match the previous Balanced defaults.
+- Replace ranking presets and individual overrides with a read-only catalog in Settings. Old ranking preferences stay on the device and no longer affect counts.
+- Keep paper label corrections, author aliases, score details, source links and existing permissions.
+
 ## 4.16.1
 
 - Added Chrome icons and the project homepage to the manifest.

@@ -2,9 +2,15 @@
 
 ## Venue ratings
 
-Lens S, A, B and C describe venues under the selected policy. The top counts use Lens S. Changing the policy or overriding a tier can change those counts. The tiers do not establish the quality of a paper, an author or an institution.
+ScholarLens 4.17.0 uses a fixed catalog for every profile. Its tiers match the Balanced defaults in 4.16.1. Saved custom tiers, disabled venues and historical policy selections no longer affect results. The top counts use Lens S. The tiers do not establish the quality of a paper, an author or an institution.
 
-In the Balanced catalog, 15 of 165 conferences and 72 of 76 journals use the 2021–2025 calibration. The rest use editorial placements. Select a rating badge for the evidence available for that venue. Signals vary by venue and include CSRankings coverage, ICORE and CCF classifications, journal percentile estimates, citations, and lab participation. Lab share describes the venue sample and does not indicate that a particular paper was written by a lab. The extension bundles data and does not fetch fresh metrics when you view a profile.
+| Venue type | S | A | B | C | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Conferences | 25 | 41 | 58 | 41 | 165 |
+| Journals | 12 | 19 | 26 | 19 | 76 |
+| All | 37 | 60 | 84 | 60 | 241 |
+
+In this catalog, 15 of 165 conferences and 72 of 76 journals use the 2021–2025 calibration. The rest use editorial placements. Select a rating badge for the evidence available for that venue. Signals vary by venue and include CSRankings coverage, ICORE and CCF classifications, journal percentile estimates, citations, and lab participation. Lab share describes the venue sample and does not indicate that a particular paper was written by a lab. The extension bundles data and does not fetch fresh metrics when you view a profile.
 
 ## Paper labels and author roles
 

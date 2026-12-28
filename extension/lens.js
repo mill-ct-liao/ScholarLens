@@ -6,18 +6,12 @@ const mount=$('#gsc_a_tw')||area?.closest('table');
 if(!profile||!mount||$('#sl-profile-lens'))return;
 const aliasKey='alias:'+(new URL(location.href).searchParams.get('user')||profile);
 const store=chrome.storage.local;
-const prefs=await store.get(['labels:'+aliasKey,aliasKey,'conferencePolicy43','journalPolicy44','journalPolicy45','disabled','myRanks','initials','marks','autoLoad','inferLabels']);
+const prefs=await store.get(['labels:'+aliasKey,aliasKey,'initials','marks','autoLoad','inferLabels']);
 const {meta,conferences,journals}=LensRules;
 const stats46={"AAAI":{"p":[10.0,15.0,10.0,14.36043949,12.58655999,4.76764844,1.875,0.41592082],"hits":144,"den":10186,"labs":{"Google Research":78,"Google DeepMind":43,"OpenAI":1,"Meta AI":28,"xAI":1,"Moonshot AI":1,"ByteDance Seed":1},"n":10200,"cal":true},"IJCAI":{"p":[10.0,15.0,6.66666667,10.99494833,8.5854556,4.01577312,1.875,0.0439748],"hits":27,"den":2692,"labs":{"Google Research":16,"Google DeepMind":8,"Meta AI":5},"n":3704,"cal":true},"NeurIPS":{"p":[10.0,15.0,10.0,18.15978463,11.63651724,9.2795093,4.375,4.42051968],"hits":934,"den":17440,"labs":{"Google Research":302,"Google DeepMind":452,"Anthropic":26,"OpenAI":33,"Meta AI":178,"xAI":4,"DeepSeek":1,"Mistral AI":1,"Moonshot AI":6,"Z.ai":1,"ByteDance Seed":16,"MiniMax":2},"n":17536,"cal":true},"ICML":{"p":[10.0,15.0,10.0,15.54920505,13.31335066,11.02720094,3.75,2.87979967],"hits":750,"den":9917,"labs":{"Google Research":288,"Google DeepMind":326,"Anthropic":13,"OpenAI":27,"Meta AI":151,"xAI":8,"DeepSeek":2,"Moonshot AI":2,"Z.ai":1,"ByteDance Seed":2},"n":10160,"cal":true},"ICLR":{"p":[10.0,15.0,10.0,17.9381654,18.14815522,11.74546314,5.0,5.0],"hits":823,"den":9592,"labs":{"Google Research":248,"Google DeepMind":426,"Anthropic":26,"OpenAI":45,"Meta AI":179,"xAI":4,"DeepSeek":6,"Qwen":4,"Mistral AI":3,"Moonshot AI":5,"Z.ai":9,"ByteDance Seed":3},"n":9619,"cal":true},"AISTATS":{"p":[0.0,11.25,3.33333333,9.4751136,10.09254716,9.66744182,1.875,0.18070409],"hits":103,"den":1772,"labs":{"Google Research":63,"Google DeepMind":29,"OpenAI":1,"Meta AI":17},"n":2573,"cal":true},"UAI":{"p":[0.0,11.25,6.66666667,null,7.05345536,8.11764211,1.875,0.03276297],"hits":20,"den":488,"labs":{"Google Research":10,"Google DeepMind":6,"Meta AI":5},"n":1027,"cal":false},"COLT":{"p":[0.0,15.0,6.66666667,8.11035004,11.06729372,15.0,1.875,0.13398314],"hits":89,"den":636,"labs":{"Google Research":70,"Google DeepMind":20,"Meta AI":4},"n":762,"cal":true},"ACML":{"p":[0.0,3.75,3.33333333,null,3.74482299,2.95206984,0.0,0.00350531],"hits":2,"den":369,"labs":{"Google DeepMind":1,"Meta AI":1},"n":399,"cal":false},"AutoML":{"p":[0.0,0.0,0.0,null,8.04369541,11.41785646,0.0,0.01944818],"hits":3,"den":37,"labs":{"Google Research":2,"OpenAI":1},"n":63,"cal":false},"CVPR":{"p":[10.0,15.0,10.0,20.0,19.83263304,8.46907438,3.75,1.6420293],"hits":482,"den":10805,"labs":{"Google Research":237,"Google DeepMind":60,"Anthropic":1,"OpenAI":4,"Meta AI":183,"DeepSeek":2,"Mistral AI":2,"Z.ai":3,"ByteDance Seed":7},"n":11669,"cal":true},"ICCV":{"p":[10.0,15.0,10.0,15.08494467,15.64787254,7.69081274,2.5,1.09373131],"hits":218,"den":5926,"labs":{"Google Research":79,"Google DeepMind":57,"Anthropic":2,"OpenAI":2,"Meta AI":71,"xAI":2,"Moonshot AI":1,"Z.ai":3,"ByteDance Seed":8},"n":6467,"cal":true},"ECCV":{"p":[10.0,15.0,6.66666667,15.26069752,12.97542223,7.20184826,null,0.43400247],"hits":77,"den":2387,"labs":{"Google Research":16,"Google DeepMind":41,"Anthropic":1,"OpenAI":3,"Meta AI":24,"Moonshot AI":2,"Z.ai":2},"n":4033,"cal":true},"WACV":{"p":[0.0,11.25,0.0,10.7909427,12.43524469,5.53505283,1.25,0.08556447],"hits":54,"den":2834,"labs":{"Google Research":35,"Google DeepMind":2,"Meta AI":17},"n":3226,"cal":true},"ACL":{"p":[10.0,15.0,10.0,14.48370732,13.74660262,9.3713472,3.75,1.25199351],"hits":305,"den":5584,"labs":{"Google Research":109,"Google DeepMind":55,"Anthropic":5,"OpenAI":3,"Meta AI":135,"DeepSeek":2,"Z.ai":9},"n":8695,"cal":true},"EMNLP":{"p":[10.0,15.0,6.66666667,13.92040868,10.08550841,8.93686103,2.5,0.95762895],"hits":319,"den":6422,"labs":{"Google Research":135,"Google DeepMind":75,"Anthropic":1,"OpenAI":5,"Meta AI":122,"DeepSeek":1,"Mistral AI":1,"Z.ai":3},"n":8672,"cal":true},"NAACL":{"p":[10.0,11.25,6.66666667,10.58300524,13.42822575,9.22997465,2.5,0.36395532],"hits":150,"den":2831,"labs":{"Google Research":66,"Google DeepMind":34,"Anthropic":1,"OpenAI":2,"Meta AI":60,"ByteDance Seed":1},"n":3127,"cal":true},"COLING":{"p":[0.0,7.5,6.66666667,8.48528137,10.31161099,3.97968785,1.875,0.09064499],"hits":25,"den":2538,"labs":{"Google Research":10,"Google DeepMind":5,"Meta AI":11,"Z.ai":1},"n":2941,"cal":true},"TPAMI":{"title":"IEEE Transactions on Pattern Analysis and Machine Intelligence","p":[14.75,9.7373437,10.0,19.9574014,12.7820773,5.0093749,3.0,0.7613588],"n":3392,"den":3361,"hits":44,"idx":1,"h":234,"labs":{"Google Research":21,"Meta AI":15,"Google DeepMind":8},"cal":true,"percent":98.33333},"TACL":{"title":"Transactions of the Association for Computational Linguistics","p":[13.9642857,7.0376712,6.6666667,13.6210101,13.3827114,15.0,3.0,0.9656157],"n":443,"den":443,"hits":52,"idx":2,"h":109,"labs":{"Meta AI":15,"Google Research":28,"Google DeepMind":13},"cal":true,"percent":93.09524},"CSUR":{"title":"ACM Computing Surveys","p":[14.9486301,9.7325789,0.0,20.0,20.0,2.9928473,2.0,0.2337664],"n":1284,"den":1284,"hits":6,"idx":3,"h":235,"labs":{"OpenAI":1,"Google Research":4,"Google DeepMind":2},"cal":true,"percent":99.65753},"Nature Machine Intelligence":{"title":"Nature Machine Intelligence","p":[14.9261583,9.8211237,0.0,16.5542307,18.5943217,6.3952778,3.0,0.4290983],"n":703,"den":703,"hits":15,"idx":4,"h":161,"labs":{"Google DeepMind":6,"Meta AI":6,"Google Research":3,"OpenAI":1},"cal":true,"percent":99.50772},"TOG":{"title":"ACM Transactions on Graphics","p":[14.8242188,7.3478261,10.0,14.7604993,10.1305171,6.7717873,3.0,0.5510249],"n":1463,"den":1463,"hits":35,"idx":5,"h":128,"labs":{"Google Research":27,"Meta AI":6,"Google DeepMind":3},"cal":true,"percent":98.82812},"TIP":{"title":"IEEE Transactions on Image Processing","p":[14.3214286,8.829462,10.0,16.242838,11.0973521,2.3661399,2.0,0.1279128],"n":2748,"den":2739,"hits":8,"idx":6,"h":155,"labs":{"Google Research":5,"Meta AI":3},"cal":true,"percent":95.47619},"IJCV":{"title":"International Journal of Computer Vision","p":[13.4642857,8.5465555,10.0,14.0515767,10.9559888,4.6794197,2.0,0.4818828],"n":1138,"den":1138,"hits":13,"idx":7,"h":116,"labs":{"Google Research":5,"Meta AI":6,"ByteDance Seed":1,"Z.ai":1},"cal":true,"percent":89.7619},"JSAC":{"title":"IEEE Journal on Selected Areas in Communications","p":[14.7996287,9.2846933,10.0,15.3816691,12.5999049,1.1973628,0.0,0.0219683],"n":1432,"den":1337,"hits":1,"idx":8,"h":139,"labs":{"Google DeepMind":1},"cal":true,"percent":98.66419},"TKDE":{"title":"IEEE Transactions on Knowledge and Data Engineering","p":[14.2913534,7.9980147,10.0,14.8180454,9.480659,2.2548662,2.0,0.3876157],"n":2269,"den":2262,"hits":6,"idx":9,"h":129,"labs":{"Meta AI":4,"Z.ai":2,"Google Research":1},"cal":true,"percent":95.27569},"TNNLS":{"title":"IEEE Transactions on Neural Networks and Learning Systems","p":[14.2294521,8.0597578,6.6666667,17.406284,10.3492694,1.5898691,2.0,0.1112279],"n":4558,"den":4550,"hits":6,"idx":10,"h":178,"labs":{"Google DeepMind":2,"Google Research":2,"Meta AI":2},"cal":true,"percent":94.86301},"TMM":{"title":"IEEE Transactions on Multimedia","p":[14.5856585,7.3099067,10.0,14.4693366,10.1206068,1.4219597,1.0,0.207075],"n":2847,"den":2844,"hits":3,"idx":11,"h":123,"labs":{"DeepSeek":1,"Meta AI":2},"cal":true,"percent":97.23772},"Computational Linguistics":{"title":"Computational Linguistics","p":[14.2900579,6.5137979,6.6666667,8.9442719,10.916273,9.6113059,2.0,0.1688007],"n":168,"den":166,"hits":8,"idx":12,"h":47,"labs":{"Google Research":6,"Google DeepMind":4},"cal":true,"percent":95.26705},"MedIA":{"title":"Medical Image Analysis","p":[14.3663127,8.8495136,3.3333333,14.291792,12.0738655,2.7616358,2.0,0.1484947],"n":1510,"den":1508,"hits":6,"idx":13,"h":120,"labs":{"Meta AI":1,"Google Research":3,"Google DeepMind":4},"cal":true,"percent":95.77542},"TOIS":{"title":"ACM Transactions on Information Systems","p":[14.6334586,6.369863,10.0,11.7419053,11.1216246,3.5337617,0.0,0.328953],"n":614,"den":614,"hits":4,"idx":14,"h":81,"labs":{"Z.ai":2,"Google DeepMind":1,"Google Research":1},"cal":true,"percent":97.55639},"TEC":{"title":"IEEE Transactions on Evolutionary Computation","p":[14.4652642,9.3232083,6.6666667,12.6491106,11.1422277,2.2056842,1.0,0.0403155],"n":824,"den":788,"hits":2,"idx":15,"h":94,"labs":{"Meta AI":2},"cal":true,"percent":96.43509},"TMI":{"title":"IEEE Transactions on Medical Imaging","p":[14.1486486,8.2525313,6.6666667,14.291792,11.3023176,1.4717018,0.0,0.0421261],"n":1782,"den":1770,"hits":2,"idx":16,"h":120,"labs":{"Meta AI":1,"Google DeepMind":1},"cal":true,"percent":94.32432},"TCYB":{"title":"IEEE Transactions on Cybernetics","p":[14.2647059,8.7357554,6.6666667,14.9893579,10.4758116,0.8649717,0.0,0.0201577],"n":2824,"den":2562,"hits":1,"idx":17,"h":132,"labs":{"Meta AI":1},"cal":true,"percent":95.09804},"TCSVT":{"title":"IEEE Transactions on Circuits and Systems for Video Technology","p":[14.4918699,7.5300774,6.6666667,15.0460287,10.5880992,1.2509023,0.0,0.0538034],"n":3696,"den":3675,"hits":3,"idx":18,"h":133,"labs":{"Google Research":1,"Meta AI":2},"cal":true,"percent":96.61247},"TITS":{"title":"IEEE Transactions on Intelligent Transportation Systems","p":[14.004065,7.3436569,6.6666667,16.6055617,10.2910148,0.545229,0.0,0.0201577],"n":6496,"den":6448,"hits":1,"idx":19,"h":162,"labs":{"Meta AI":1},"cal":true,"percent":93.36043},"TIFS":{"title":"IEEE Transactions on Information Forensics and Security","p":[14.0239726,6.4969228,10.0,13.6210101,9.9920076,0.8586275,0.0,0.0134879],"n":2602,"den":2600,"hits":1,"idx":20,"h":109,"labs":{"Google Research":1},"cal":true,"percent":93.49315},"TMC":{"title":"IEEE Transactions on Mobile Computing","p":[14.2387218,6.9015287,10.0,13.5583844,9.407406,0.8048574,0.0,0.0219683],"n":2965,"den":2959,"hits":1,"idx":21,"h":108,"labs":{"Google DeepMind":1},"cal":true,"percent":94.92481},"Bioinformatics":{"title":"Bioinformatics","p":[13.1470588,5.3583482,10.0,14.7027281,7.1760024,2.1198428,2.0,0.1553128],"n":3840,"den":3839,"hits":9,"idx":22,"h":127,"labs":{"Google DeepMind":4,"Google Research":5},"cal":true,"percent":87.64706},"Pattern Recognition":{"title":"Pattern Recognition","p":[12.9642857,7.0238237,6.6666667,14.9324721,9.9872188,1.5993883,1.0,0.2275276],"n":4516,"den":4496,"hits":6,"idx":23,"h":131,"labs":{"Google Research":3,"ByteDance Seed":1,"Meta AI":2},"cal":true,"percent":86.42857},"TOSEM":{"title":"ACM Transactions on Software Engineering and Methodology","p":[14.1210938,5.1864205,10.0,12.0283353,11.2277453,1.5747141,0.0,0.0201577],"n":773,"den":773,"hits":1,"idx":24,"h":85,"labs":{"Meta AI":1},"cal":true,"percent":94.14062},"TOCHI":{"title":"ACM Transactions on Computer-Human Interaction","p":[14.1524768,5.2233472,10.0,10.5184741,11.5039204,2.3743897,0.0,0.0134879],"n":340,"den":340,"hits":1,"idx":25,"h":65,"labs":{"Google Research":1},"cal":true,"percent":94.34985},"AIJ":{"title":"Artificial Intelligence","p":[9.75,6.2362517,10.0,10.5184741,8.4640573,5.946916,2.0,0.2027224],"n":544,"den":542,"hits":10,"idx":26,"h":65,"labs":{"Google DeepMind":8,"Google Research":2},"cal":true,"percent":65.0},"TSE":{"title":"IEEE Transactions on Software Engineering","p":[13.3007812,6.2324797,10.0,11.8859832,9.4359948,2.0813006,0.0,0.0354562],"n":889,"den":885,"hits":2,"idx":27,"h":83,"labs":{"Google DeepMind":1,"Google Research":1},"cal":true,"percent":88.67188},"TDSC":{"title":"IEEE Transactions on Dependable and Secure Computing","p":[13.625,6.3688704,10.0,12.2387595,8.7741633,1.0513974,0.0,0.0201577],"n":1737,"den":1734,"hits":1,"idx":28,"h":88,"labs":{"Meta AI":1},"cal":true,"percent":90.83333},"TRO":{"title":"IEEE Transactions on Robotics","p":[13.59375,7.6170339,0.0,13.6210101,11.804672,3.0454834,2.0,0.1600239],"n":1282,"den":1240,"hits":6,"idx":29,"h":109,"labs":{"Google DeepMind":3,"Meta AI":4,"Google Research":1},"cal":true,"percent":90.625},"TFS":{"title":"IEEE Transactions on Fuzzy Systems","p":[13.3928571,8.5296804,6.6666667,13.1763812,9.8375484,0.0,0.0,0.0],"n":1793,"den":1736,"hits":0,"idx":30,"h":102,"labs":{},"cal":true,"percent":89.28571},"TAC":{"title":"IEEE Transactions on Affective Computing","p":[14.2647059,8.5223347,6.6666667,11.8141639,9.8566286,0.0,0.0,0.0],"n":767,"den":764,"hits":0,"idx":31,"h":82,"labs":{},"cal":true,"percent":95.09804},"TVCG":{"title":"IEEE Transactions on Visualization and Computer Graphics","p":[13.8867188,5.4552313,10.0,12.377055,8.3217441,0.877212,0.0,0.0134879],"n":2590,"den":2491,"hits":1,"idx":32,"h":90,"labs":{"Google Research":1},"cal":true,"percent":92.57812},"TASLP":{"title":"IEEE/ACM Transactions on Audio, Speech, and Language Processing","p":[12.6422764,4.6148501,6.6666667,12.0283353,8.1840445,3.4666589,3.0,0.2273152],"n":1598,"den":1595,"hits":10,"idx":33,"h":85,"labs":{"Meta AI":6,"Google Research":3,"Google DeepMind":3},"cal":true,"percent":84.28184},"TPDS":{"title":"IEEE Transactions on Parallel and Distributed Systems","p":[13.0993151,5.1485011,10.0,11.5960375,8.0422842,1.8736787,0.0,0.0336457],"n":1098,"den":1092,"hits":2,"idx":34,"h":79,"labs":{"Google Research":1,"Meta AI":1},"cal":true,"percent":87.32877},"JACM":{"title":"Journal of the ACM","p":[8.1113281,1.7716895,10.0,8.5552025,9.7570599,9.6229068,1.0,0.2639391],"n":212,"den":207,"hits":10,"idx":35,"h":43,"labs":{"Google Research":8,"OpenAI":1,"Meta AI":1},"cal":true,"percent":54.07552},"TSC":{"title":"IEEE Transactions on Services Computing","p":[13.0692699,6.4701211,10.0,10.7584702,8.6863202,0.0,0.0,0.0],"n":1148,"den":1139,"hits":0,"idx":36,"h":68,"labs":{},"cal":true,"percent":87.12847},"JAIR":{"title":"Journal of Artificial Intelligence Research","p":[8.5357143,3.7327774,6.6666667,10.9932281,8.2803957,6.7006454,3.0,0.2663925],"n":555,"den":555,"hits":13,"idx":37,"h":71,"labs":{"Google Research":4,"Meta AI":4,"Google DeepMind":6},"cal":true,"percent":56.90476},"MLJ":{"title":"Machine Learning","p":[10.1071429,4.5679968,6.6666667,10.7584702,7.8682848,3.9739905,2.0,0.1669901],"n":971,"den":971,"hits":8,"idx":38,"h":68,"labs":{"Google Research":6,"Google DeepMind":3,"Meta AI":1},"cal":true,"percent":67.38095},"VLDBJ":{"title":"The VLDB Journal","p":[11.8284774,3.6648799,10.0,8.4551382,7.905922,3.5988239,0.0,0.0336457],"n":296,"den":296,"hits":2,"idx":39,"h":42,"labs":{"Meta AI":1,"Google Research":1},"cal":true,"percent":78.85652},"RA-L":{"title":"IEEE Robotics and Automation Letters","p":[10.46875,4.7913441,0.0,15.3816691,8.7918529,2.4922257,3.0,0.4243298],"n":7118,"den":7098,"hits":23,"idx":40,"h":139,"labs":{"Meta AI":10,"Google Research":10,"Google DeepMind":4},"cal":true,"percent":69.79167},"TIST":{"title":"ACM Transactions on Intelligent Systems and Technology","p":[14.0281955,6.6192178,3.3333333,10.5184741,8.2042855,2.5776179,0.0,0.0354562],"n":577,"den":577,"hits":2,"idx":41,"h":65,"labs":{"Google Research":1,"Google DeepMind":1},"cal":true,"percent":93.5213},"ToN":{"title":"IEEE/ACM Transactions on Networking","p":[12.3553082,3.4240619,10.0,10.4372492,7.448264,1.1960217,0.0,0.0134879],"n":1341,"den":1340,"hits":1,"idx":42,"h":64,"labs":{"Google Research":1},"cal":true,"percent":82.36872},"TBD":{"title":"IEEE Transactions on Big Data","p":[13.9671954,5.9404407,3.3333333,9.9359652,7.7442291,2.595675,1.0,0.207075],"n":572,"den":569,"hits":2,"idx":43,"h":58,"labs":{"Meta AI":2,"DeepSeek":1},"cal":true,"percent":93.11464},"TKDD":{"title":"ACM Transactions on Knowledge Discovery from Data","p":[13.615998,4.3756204,6.6666667,10.1058231,8.1206085,1.5606449,0.0,0.0134879],"n":788,"den":787,"hits":1,"idx":44,"h":60,"labs":{"Google Research":1},"cal":true,"percent":90.77332},"TC":{"title":"IEEE Transactions on Computers","p":[10.625,3.2501489,10.0,10.2728728,7.2227477,2.2410386,0.0,0.1713344],"n":1147,"den":1145,"hits":3,"idx":45,"h":62,"labs":{"Google Research":1,"OpenAI":1,"Google DeepMind":1},"cal":true,"percent":70.83333},"TOMM":{"title":"ACM Transactions on Multimedia Computing Communications and Applications","p":[12.7910959,5.0025809,6.6666667,11.146987,7.9431167,0.0,0.0,0.0],"n":1275,"den":1275,"hits":0,"idx":46,"h":73,"labs":{},"cal":true,"percent":85.27397},"TIT":{"title":"IEEE Transactions on Information Theory","p":[7.8441395,1.974588,10.0,11.0703745,7.1140225,2.7036888,2.0,0.1450218],"n":2380,"den":2360,"hits":9,"idx":47,"h":72,"labs":{"Google DeepMind":2,"Google Research":6,"Meta AI":1},"cal":true,"percent":52.29426},"SICOMP":{"title":"SIAM Journal on Computing","p":[7.140411,0.652571,10.0,7.8279369,7.2002662,7.7938768,1.0,0.1213911],"n":325,"den":284,"hits":9,"idx":48,"h":36,"labs":{"Google Research":9},"cal":true,"percent":47.60274},"DMKD":{"title":"Data Mining and Knowledge Discovery","p":[11.3383459,4.1691483,6.6666667,9.4980401,7.690338,2.1040086,0.0,0.0134879],"n":433,"den":433,"hits":1,"idx":49,"h":53,"labs":{"Google Research":1},"cal":true,"percent":75.58897},"IEEE TCC":{"title":"IEEE Transactions on Cloud Computing","p":[12.0587857,5.2682152,6.6666667,9.132593,7.7174046,0.0,0.0,0.0],"n":526,"den":521,"hits":0,"idx":50,"h":49,"labs":{},"cal":true,"percent":80.3919},"TOIT":{"title":"ACM Transactions on Internet Technology","p":[11.8088434,4.0694858,6.6666667,9.132593,7.5745141,0.0,0.0,0.0],"n":342,"den":341,"hits":0,"idx":51,"h":49,"labs":{},"cal":true,"percent":78.72562},"TCAD":{"title":"IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems","p":[8.5996622,2.3549732,10.0,10.3553871,6.29618,0.9849133,0.0,0.0134879],"n":1983,"den":1976,"hits":1,"idx":52,"h":63,"labs":{"Google Research":1},"cal":true,"percent":57.33108},"TOPLAS":{"title":"ACM Transactions on Programming Languages and Systems","p":[8.3789062,0.9328966,10.0,6.5232807,7.4936658,4.4226076,0.0,0.0134879],"n":98,"den":98,"hits":1,"idx":53,"h":25,"labs":{"Google Research":1},"cal":true,"percent":55.85938},"IMWUT":{"title":"Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies","p":[12.6033835,4.0924658,0.0,11.146987,9.4340445,0.0,0.0,0.0],"n":1056,"den":1056,"hits":0,"idx":54,"h":73,"labs":{},"cal":true,"percent":84.02256},"CGF":{"title":"Computer Graphics Forum","p":[7.6757812,1.9513599,6.6666667,10.1058231,6.3035825,3.2440339,1.0,0.107755],"n":1284,"den":1275,"hits":7,"idx":55,"h":60,"labs":{"Google Research":5,"Meta AI":2},"cal":true,"percent":51.17188},"TOCS":{"title":"ACM Transactions on Computer Systems","p":[7.5513699,0.9176097,10.0,4.7040046,6.8066309,6.6766287,0.0,0.1467484],"n":43,"den":43,"hits":1,"idx":56,"h":13,"labs":{"ByteDance Seed":1},"cal":true,"percent":50.34247},"TWEB":{"title":"ACM Transactions on the Web","p":[11.4074982,2.9914632,6.6666667,7.145896,8.3601494,0.0,0.0,0.0],"n":163,"den":163,"hits":0,"idx":57,"h":30,"labs":{},"cal":true,"percent":76.04999},"TOCE":{"title":"ACM Transactions on Computing Education","p":[12.8932584,2.6120707,3.3333333,8.25137,8.9158309,0.0,0.0,0.0],"n":239,"den":239,"hits":0,"idx":58,"h":40,"labs":{},"cal":true,"percent":85.95506},"TECS":{"title":"ACM Transactions on Embedded Computing Systems","p":[9.8144531,1.9207862,6.6666667,8.9442719,6.6720988,1.752666,0.0,0.0219683],"n":624,"den":624,"hits":1,"idx":59,"h":47,"labs":{"Google DeepMind":1},"cal":true,"percent":65.42969},"TOSN":{"title":"ACM Transactions on Sensor Networks","p":[10.4041353,3.462974,6.6666667,8.3538754,6.8932687,0.0,0.0,0.0],"n":448,"den":448,"hits":0,"idx":60,"h":41,"labs":{},"cal":true,"percent":69.3609},"TCBB":{"title":"IEEE Transactions on Computational Biology and Bioinformatics","p":[9.2027027,3.3386937,6.6666667,9.6755889,6.1492725,0.0,0.0,0.0],"n":1184,"den":1177,"hits":0,"idx":61,"h":55,"labs":{},"cal":true,"percent":61.35135},"TACO":{"title":"ACM Transactions on Architecture and Code Optimization","p":[8.2696918,0.9233671,10.0,7.145896,6.4703162,2.1088846,0.0,0.0201577],"n":431,"den":431,"hits":1,"idx":62,"h":30,"labs":{"Meta AI":1},"cal":true,"percent":55.13128},"TOS":{"title":"ACM Transactions on Storage","p":[9.8144531,1.3190391,10.0,6.6524671,6.7860711,0.0,0.0,0.0],"n":171,"den":169,"hits":0,"idx":63,"h":26,"labs":{},"cal":true,"percent":65.42969},"TOPS":{"title":"ACM Transactions on Privacy and Security","p":[9.1071429,2.3839587,6.6666667,7.8279369,7.968869,0.0,0.0,0.0],"n":205,"den":205,"hits":0,"idx":64,"h":36,"labs":{},"cal":true,"percent":60.71429},"TALG":{"title":"ACM Transactions on Algorithms","p":[6.010274,0.3037522,6.6666667,6.6524671,6.9907032,6.1609227,1.0,0.062432],"n":202,"den":202,"hits":4,"idx":65,"h":26,"labs":{"Google Research":3,"Google DeepMind":1},"cal":true,"percent":40.06849},"TODS":{"title":"ACM Transactions on Database Systems","p":[4.2718368,0.996625,10.0,6.1193797,7.3164363,4.957288,0.0,0.0134879],"n":78,"den":78,"hits":1,"idx":66,"h":22,"labs":{"Google Research":1},"cal":true,"percent":28.47891},"JOC":{"title":"Journal of Cryptology","p":[8.4760274,1.5735557,10.0,7.0257884,6.3547529,0.0,0.0,0.0],"n":191,"den":190,"hits":0,"idx":67,"h":29,"labs":{},"cal":true,"percent":56.50685},"TOMS":{"title":"ACM Transactions on Mathematical Software","p":[6.3867188,2.03514,6.6666667,7.145896,6.5988394,0.0,0.0,0.0],"n":175,"den":174,"hits":0,"idx":68,"h":30,"labs":{},"cal":true,"percent":42.57812},"POMACS":{"title":"Proceedings of the ACM on Measurement and Analysis of Computing Systems","p":[8.2053571,1.5410959,0.0,8.0424406,7.6459148,2.826089,0.0,0.0219683],"n":240,"den":240,"hits":1,"idx":69,"h":38,"labs":{"Google DeepMind":1},"cal":true,"percent":54.70238},"TALLIP":{"title":"ACM Transactions on Asian and Low-Resource Language Information Processing","p":[5.8214286,1.1304348,3.3333333,8.9442719,5.8635077,0.0,0.0,0.0],"n":923,"den":923,"hits":0,"idx":70,"h":47,"labs":{},"cal":true,"percent":38.80952},"TOCL":{"title":"ACM Transactions on Computational Logic","p":[4.880137,0.0829859,6.6666667,5.6868643,5.303335,0.0,0.0,0.0],"n":138,"den":138,"hits":0,"idx":71,"h":19,"labs":{},"cal":true,"percent":32.53425},"TEAC":{"title":"ACM Transactions on Economics and Computation","p":[2.3918919,0.2226027,0.0,5.5351872,5.8357527,6.7556448,1.0,0.0269758],"n":84,"den":84,"hits":2,"idx":72,"h":18,"labs":{"Google Research":2},"cal":true,"percent":15.94595},"TMLR":{"title":"Transactions on machine learning research","p":[null,null,0.0,15.5467723,7.0687341,12.2531076,5.0,5.0],"n":2948,"den":2247,"hits":176,"idx":null,"h":142,"labs":{"Meta AI":54,"Google Research":60,"Google DeepMind":62,"OpenAI":3,"Anthropic":5,"ByteDance Seed":2,"Mistral AI":2},"cal":false,"percent":null,"alt":59.8248187,"altRank":6},"JMLR":{"title":"Journal of Machine Learning Research","p":[12.0357143,5.2070677,10.0,null,null,null,null,null],"n":null,"den":null,"hits":null,"idx":null,"h":null,"labs":{"Google Research":3,"Meta AI":3,"Google DeepMind":4},"cal":false,"percent":80.2381},"TORS":{"title":"ACM Transactions on Recommender Systems","p":[null,null,3.3333333,7.6073872,10.2479511,8.3947351,1.0,0.2420412],"n":136,"den":136,"hits":5,"idx":null,"h":34,"labs":{"Google Research":3,"Meta AI":3,"Anthropic":1},"cal":false,"percent":null,"alt":41.1005973,"altRank":38},"TAI":{"title":"IEEE Transactions on Artificial Intelligence","p":[null,null,0.0,11.2230765,8.0999115,1.1991579,0.0,0.0134879],"n":1349,"den":1333,"hits":1,"idx":null,"h":74,"labs":{"Google Research":1},"cal":false,"percent":null,"alt":27.3808451,"altRank":69}};
 const labels=Object.keys(meta).sort((a,b)=>a.localeCompare(b));
-let aliases=prefs[aliasKey]||[], ranks=prefs.myRanks||Object.fromEntries((prefs.disabled||[]).map(n=>[n,'Off']));
-for(const key of Object.keys(ranks))if(ranks[key]==='A*')ranks[key]='S';
-let threshold=[0,1,2,3].includes(prefs.conferencePolicy43)?prefs.conferencePolicy43:0;
-let journalMode=['previous','legacy','balanced'].includes(prefs.journalPolicy45)?prefs.journalPolicy45:(prefs.journalPolicy44==='legacy'?'legacy':'balanced');
-const standardTier=k=>LensAnalytics.tier(k,threshold,journalMode);
-const previousTier=k=>LensAnalytics.tier(k,2,'previous');
-const rankOf=k=>standardTier(k)==='Off'?'Off':ranks[k]||standardTier(k);
-const modeNames=['Balanced','Broad','Strict','Unanimous'];
+let aliases=prefs[aliasKey]||[];
+const rankOf=LensAnalytics.tier;
 const host=document.createElement('div');
 host.id='sl-profile-lens';
 const panel=host.attachShadow({mode:'open'});
@@ -63,7 +57,7 @@ footer{color:var(--muted);font-size:12px;margin-top:7px;justify-content:space-be
 #settings p{margin:7px 0;color:var(--muted);font-size:12px}
 #alias,#search{flex:1;min-width:130px}
 #list{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:5px 16px;margin:9px 0}
-#list label{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:12px;border-bottom:1px solid var(--edge);padding:3px}
+#list .venueRow{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:12px;border-bottom:1px solid var(--edge);padding:3px}
 #list small{color:var(--muted);display:block;font-size:11px}
 #settings label{display:flex;align-items:center;gap:5px}
 #settings input[type=checkbox]{accent-color:var(--blue)}
@@ -232,30 +226,24 @@ header strong{letter-spacing:-.45px;font-size:17px}#loaded{font-size:11px}#loade
  #loaded{order:5;width:100%}#totals{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 0}
  #totals .stat:nth-child(4)::before{display:none}
 }
-#policy{margin-left:auto;font-size:11.5px;color:var(--blue);background:var(--bluebg);border:1px solid var(--edge);padding:3px 5px;font-weight:600}
+#list .fixedTier{font-size:12px;font-weight:bold;white-space:nowrap;color:var(--blue);background:var(--bluebg);padding:3px 7px;border-radius:5px}
+#ratingLabel{border-radius:6px;white-space:nowrap;margin-left:auto;font-size:11.5px;color:var(--blue);background:var(--bluebg);border:1px solid var(--edge);padding:3px 5px;font-weight:600}
 #views #scope{margin-left:0}
 #policyInfo{background:var(--light);border-radius:8px;padding:9px 12px;line-height:1.45;font-size:12px;margin-bottom:9px}
 #policyInfo p{margin:3px 0}
-#policyInfo label{margin-top:6px;font-weight:bold;color:var(--blue)}
-#list label select{max-width:92px;padding:3px}
-@container(max-width:600px){#views #scope{display:none}#views{gap:10px;flex-wrap:wrap}#policy{font-size:11px;max-width:123px}}
-@container(max-width:375px){#views{gap:6px}#policy{max-width:101px;padding:3px 0}}
+@container(max-width:600px){#views #scope{display:none}#views{gap:10px;flex-wrap:wrap}#ratingLabel{font-size:11px;max-width:123px}}
+@container(max-width:375px){#views{gap:6px}#ratingLabel{max-width:101px;padding:3px 0}}
 #distBar{display:flex;border-radius:6px;height:8px;overflow:hidden;margin:9px 0 6px}
 .dtS{background:#d5a13b}.dtA{background:#20877e}.dtB{background:#548bd2}.dtC{background:#9eabba}
 #distLegend{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 #distLegend button{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;font-size:12px;padding:5px}
 #distLegend small{font-size:11px;color:var(--muted)}
 #distLegend button[aria-pressed=true]{background:var(--bluebg);color:var(--blue);border-color:var(--blue)}
-#settings #overrides{font-weight:600;color:var(--green)}
-#list label>span{min-width:0;overflow-wrap:anywhere}
+#list .venueRow>span{min-width:0;overflow-wrap:anywhere}
 @container(max-width:560px){#distLegend button{flex-direction:column;gap:0;padding:4px 0}}
 #catalogTabs{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:9px}
 #catalogTabs button{border-radius:6px;color:var(--muted);font-size:12px;font-weight:600;padding:5px 9px}
 #catalogTabs button[aria-pressed=true]{background:var(--bluebg);border-color:var(--blue);color:var(--blue)}
-#journalControls{display:flex;flex-wrap:wrap;margin:2px 0 10px}
-#journalControls label{margin:0;color:var(--fg)}
-#journalPolicy{font-weight:500;font-size:12px}
-#overrides{overflow-wrap:anywhere}
 @container(max-width:410px){#catalogTabs button{font-size:11px;padding:5px 6px}}
 #proof{width:min(560px,94vw);max-height:91dvh;overflow:auto;overscroll-behavior:contain;padding:21px 23px;line-height:1.42;font:14px/1.42 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
 #proof[open]{display:block}
@@ -503,12 +491,12 @@ header strong{letter-spacing:-.45px;font-size:17px}#loaded{font-size:11px}#loade
 @container(max-width:600px){#ppBadges{padding:0 8px 9px;gap:4px}}
 </style>
 <section aria-label="Scholar Lens">
-<header><span class="icon" aria-hidden="true"><i></i><i></i><i></i></span><strong>Scholar Lens</strong><span id="cs" title="Scholar Lens 4.16.1 · Conference Passport">CS 4.16.1</span><span id="loaded" role="status"></span><button id="loadAction">Pause</button><button id="config" aria-expanded="false">Edit ranks</button><button id="collapse" aria-label="Collapse panel" aria-expanded="true">−</button></header>
+<header><span class="icon" aria-hidden="true"><i></i><i></i><i></i></span><strong>Scholar Lens</strong><span id="cs" title="Scholar Lens 4.17.0 · Conference Passport">CS 4.17.0</span><span id="loaded" role="status"></span><button id="loadAction">Pause</button><button id="config" aria-expanded="false">Settings</button><button id="collapse" aria-label="Collapse panel" aria-expanded="true">−</button></header>
 <div id="message" role="status" hidden></div>
 <div id="body">
 <div id="views" aria-label="Scholar Lens views">
 <button data-view="overview" aria-pressed="true">Overview</button><button data-view="passport" aria-pressed="false" title="Conference Passport">Passport</button><button data-view="details" aria-pressed="false">Details</button><button data-view="fields" aria-pressed="false">CS fields</button>
-<select id="policy" aria-label="Conference ranking policy" title="Conference rankings · See Edit ranks for the distribution"><option value="0">Balanced</option><option value="2">Strict · 2/3</option><option value="3">Unanimous · 3/3</option><option value="1">Broad · 1/3</option></select><span id="scope">Loaded so far</span></div>
+<span id="ratingLabel" title="Fixed tiers for all profiles">Lens Ranking</span><span id="scope">Loaded so far</span></div>
 <div id="overview">
 <div id="insight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v17h18M6.5 14l4-5 4 3L21 5m-5 0h5v5"/></svg><span id="insightText"></span></div>
 <div id="totals" aria-label="Profile totals">
@@ -573,24 +561,21 @@ header strong{letter-spacing:-.45px;font-size:17px}#loaded{font-size:11px}#loade
 <footer><span id="status" role="status"></span><span id="hint"></span></footer>
 <div id="settings" hidden>
 <div id="policyInfo">
-<div id="catalogTabs" role="group" aria-label="Edit venue catalog">
+<div id="catalogTabs" role="group" aria-label="Browse venue ratings">
 <button type="button" data-cat="conf">Conferences</button><button type="button" data-cat="journal">Journals</button><button type="button" data-cat="all">All venues</button>
 </div>
-<div id="journalControls"><label>Journal tiers <select id="journalPolicy"><option value="balanced">Balanced · v4.5 ranks</option><option value="previous">Previous · v4.4</option><option value="legacy">Legacy · v4.3</option></select></label></div>
 <strong id="rankSummary"></strong>
 <div id="distBar" aria-hidden="true"></div><div id="distLegend"></div>
-<p id="overrides" role="status"></p>
-<p id="balancedRules">15 conferences use the 2021–2025 calibration. The other 150 use editorial tiers based on v4.2 and the source lists, with ties resolved for field coverage. The distribution applies to the catalog, not individual profiles.</p>
-<p id="legacyRules">Conferences get one point each for ICORE A*, CCF A and inclusion in CSRankings. Strict requires two points, Unanimous three and Broad one. A conference with at least one point below the threshold receives A. Missing data adds no points.</p>
-<p id="journalInfo"></p>
-<label><input type="checkbox" id="changesOnly"><span id="comparisonText">Show changes from v4.2 Strict</span></label></div>
+<p id="conferenceInfo">15 conferences use the 2021–2025 calibration. The other 150 have editorial ratings.</p>
+<p id="journalInfo">72 journals use the 2021–2025 calibration. Four have editorial ratings due to incomplete data.</p>
+</div>
 <label><input type="checkbox" id="autoload">Automatically load all papers when opening a profile</label>
-<p>Research areas count one field per enabled venue. Select a year to compare research areas. Authorship uses dated papers. Papers compares annual volumes. Share compares the proportions of author roles. The numbers show paper counts in both modes. Select a field to show its papers and clear other filters. Cards and research areas use the full loaded profile. Findings inherit their conference rank. Workshops are excluded from all venue counts.</p>
+<p>Research areas count one field per listed venue. Select a year to compare research areas. Authorship uses dated papers. Papers compares annual volumes. Share compares the proportions of author roles. The numbers show paper counts in both modes. Select a field to show its papers and clear other filters. Cards and research areas use the full loaded profile. Findings inherit their conference rank. Workshops are excluded from all venue counts.</p>
 <div class="flex"><strong>Author matching</strong><label><input id="initials" type="checkbox">Count matching initials</label><label><input type="checkbox" id="marks">Show author labels</label></div>
 <p>First and last exclude solo papers. Initials can be ambiguous. An incomplete author list can leave the last position unknown. The summary compares the latest three years with the prior three when there is enough data. Author order alone cannot establish career stage, supervision or equal contribution.</p>
 <div class="flex"><input id="alias" placeholder="Verified aliases for this profile, separated by commas" aria-label="Verified author aliases"><button id="apply">Save aliases</button><span id="note" role="status"></span></div>
-<p><strong>Venue ranks</strong> · Personal defaults across profiles. Changes save automatically. Off removes a venue from counts. Select Auto to use the active policy. Select a tier to filter this catalog. Personal overrides take priority. Badges link to venue snapshots, not a paper eligibility check. Journal scores use JCR, CCF, citations and Frontier Labs affiliations. Click a badge to check sources.</p>
-<div class="flex"><input id="search" type="search" placeholder="Search venues or fields" aria-label="Search venues or fields"><select id="editorField" aria-label="Filter venue list by field"></select><button id="restore">Restore default ranks</button></div>
+<p><strong>Lens Ranking</strong> · The same tiers apply to every profile. Top counts include Lens S only. Select a tier to filter the catalog or open a venue to inspect its sources.</p>
+<div class="flex"><input id="search" type="search" placeholder="Search venues or fields" aria-label="Search venues or fields"><select id="editorField" aria-label="Filter venue list by field"></select></div>
 <div id="list"></div>
 </div></div></section>
 <dialog id="proof" aria-labelledby="venueTitle"><button id="dismiss" aria-label="Close sources">Close</button><strong id="venueTitle"></strong><div id="sources"></div></dialog>
@@ -627,7 +612,7 @@ g('inferLabels').onchange=()=>{
  save({inferLabels:g('inferLabels').checked});
  setFilters();scan();
 };
-const initialHint='Includes matches based on initials. Turn off “Count matching initials” in Edit ranks for exact names and verified aliases only.';
+const initialHint='Includes matches based on initials. Turn off “Count matching initials” in Settings for exact names and verified aliases only.';
 let rows=[];
 const paperKey='labels:'+aliasKey;
 let annotations=prefs[paperKey]||{};
@@ -688,8 +673,8 @@ function honor(source){
  if(/\brunner\s*up\b/i.test(s))return /\bbest paper\b/i.test(s)?'Best Paper Runner-up':'Unspecified';
  return awardNames.slice(0,3).find(k=>new RegExp('\\b'+k+'(?: award)?(?=\\s*(?:$|[.,;:/)\\]·|]|20[0-9]{2}\\b|oral\\b|spotlight\\b|poster\\b))','i').test(s))||'Unspecified';
 }
-function scoreCard(body,venue,info,rank,tags,reason){
- const journal=!!journals[venue],d=stats46[venue],active=journal?journalMode==='balanced':threshold===0;
+function scoreCard(body,venue,info,tags){
+ const journal=!!journals[venue],d=stats46[venue];
  const el=(p,k,cls,text)=>{const a=create(k,text);a.className=cls;p.append(a);return a};
  const note=t=>el(body,'p','',t);
  if(info.editionNote)note(info.editionNote);
@@ -699,7 +684,6 @@ function scoreCard(body,venue,info,rank,tags,reason){
   if(url){a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
  };
  if(d?.title)el(body,'div','pubname',d.title.replace('Transactions on machine learning research','Transactions on Machine Learning Research'));
- if(ranks[venue]||!active)note((ranks[venue]?'Personal tier override · '+rank+'. ':'')+(!active?reason:'')+' Balanced reference tier · '+LensAnalytics.tier(venue)+'.');
  if(info.paper?.length){
   const wrap=el(body,'div','paperTags');
   if(info.primary)wrap.append(paperMark(info.primary));
@@ -711,12 +695,12 @@ function scoreCard(body,venue,info,rank,tags,reason){
   const max=[...(journal?[15,10]:[10,15]),10,20,20,15,5,5];
   const sum=d.p.reduce((a,v)=>a+(v||0),0),cap=d.p.reduce((a,v,i)=>a+(v==null?0:max[i]),0);
   const hero=el(body,'div','scoreHero'),left=el(hero,'div','');
-  el(left,'small','',cap===100?'BALANCED SCORE':'AVAILABLE SUBTOTAL');
+  el(left,'small','',cap===100?'LENS SCORE':'AVAILABLE SUBTOTAL');
   const big=el(left,'div','big',sum.toFixed(2));el(big,'span','',' / '+cap);
   const right=el(hero,'div','scoreBasis');
   el(right,'b','',d.idx?'#'+d.idx+' of 72 scored journals':d.cal?'Conference calibration':'Editorial placement');
   el(right,'div','',cap===100?'2021–2025':d.cal?'Range '+sum.toFixed(2)+'–'+(sum+100-cap).toFixed(2)+'/100':'2021–2025 · Partial data');
-  if(cap<100)note(venue==='JMLR'?'Incomplete citation and affiliation coverage. The sample is excluded from scoring.':journal?'Missing JCR data. The tier was set manually. Missing weights are excluded from this subtotal.':d.cal?'Repeat-lab history is missing. Both ends of the range qualify for S.':'Exploratory scores only. The tier follows the editorial catalog.');
+  if(cap<100)note(venue==='JMLR'?'Incomplete citation and affiliation coverage. The sample is excluded from scoring.':journal?'Missing JCR data. The tier follows the editorial catalog. Missing weights are excluded from this subtotal.':d.cal?'Repeat-lab history is missing. Both ends of the range qualify for S.':'Exploratory scores only. The tier follows the editorial catalog.');
   const grid=el(body,'div','pointGrid');
   d.p.forEach((v,i)=>{
     const cell=el(grid,'div','metric group'+(i<3?0:i<5?1:2));
@@ -741,9 +725,8 @@ function scoreCard(body,venue,info,rank,tags,reason){
   paragraph(journal?'JCR percentile is estimated from rank by 100 × [1 − (rank − 0.5) / category size]. The median across computer science categories is used, or all available categories when none is in CS. The quartile badge uses the first selected category. The JCR snapshot is a public transcription.':'CSRankings inclusion, ICORE and CCF contribute 10, 15 and 10 points. The calibration uses 2020–2024 public h5 values and 2021–2025 citation and lab data. Cutoffs are 65, 45 and 25. Editorial tiers are separate.');
   if(journal)paragraph('JIF history averages yearly percentiles within this sample. The h-index'+(d.h?' ('+d.h+')':'')+' is computed from OpenAlex records, not Google Scholar Metrics. CCF A, B and C receive 10, 6.67 and 3.33 points. An unmatched listing earns zero.');
   paragraph('The h-index, yearly median citations and affiliation share use square-root scaling relative to the comparison pool. Repeat labs appear in at least two years. Distribution normalizes each team’s paper count by its pool total plus 20. Subtotals use unrounded values.');
-  if(d.alt)paragraph('Without JCR for all 75 comparable journals, this journal scores '+d.alt.toFixed(2)+'/100 and ranks #'+d.altRank+'. This comparison does not set its tier.');
  }else{
-  el(body,'div','quant',LensAnalytics.explanation(venue)||reason);
+  el(body,'div','quant',LensAnalytics.explanation(venue));
   note('No calibrated breakdown or lab sample is available. External venue signals are shown below.');
  }
  const refs=fold('Sources & eligibility');refs.open=!d;
@@ -861,7 +844,7 @@ function scan(){
    const rawMatch=classify(source);
    let m=readLabels(source,rawMatch);
    let kind=m?.kind||'other',venue=m?.label||'',rank=rankOf(venue);
-   if(rank==='Off'){rank='';kind='other';venue=''}
+
 
    const scholarYear=row.querySelector('.gsc_a_y')?.textContent.match(/\b(?:19|20)\d{2}\b/)?.[0]||'';
    const {pos,role}=LensAnalytics.position(profile,line,aliases,g('initials').checked);
@@ -874,7 +857,7 @@ function scan(){
    const ranked=kind==='conf'||kind==='journal';
    const field=ranked?meta[venue]?.area||'':'';
    if(kind==='conf')m=withFallback(source,m,saved);
-   const proof=ranked?LensAnalytics.record(venue,source,saved?.track||m?.track,threshold):{};
+   const proof=ranked?LensAnalytics.record(venue,source,saved?.track||m?.track):{};
    if(kind==='conf'&&year!==scholarYear)proof.editionNote='Conference year '+year+' from venue text · Scholar year '+(scholarYear||'unavailable');
    if(kind==='workshop')proof.primary={value:'Workshop',level:6,manual:!!saved};
    const award=kind==='workshop'?'Unspecified':saved?.award||m?.award,format=kind==='workshop'?'Unspecified':saved?.format||m?.format;
@@ -903,7 +886,7 @@ function scan(){
    if(!src||(!ranked&&kind!=='partial'))continue;
    src.classList.add('sl-rank','sl-'+kind);
    const inText=source.toLowerCase().includes(venue.toLowerCase());
-   if(ranked&&!src.title){src.title='Scholar Lens · Personal tier '+rank+' · '+field;src.dataset.slHint='1'}
+   if(ranked&&!src.title){src.title='Scholar Lens · Lens '+rank+' · '+field;src.dataset.slHint='1'}
    src.dataset.slLabel=ranked?(rank+(inText?'':' · '+venue)):venue+'?';
    if(ranked){src.classList.add('sl-verified');addBadges(src,venue,rank,proof)}
    if(ranked)mark(src,kind,source.split(/[,，]|\s+\d{4}\s*$/)[0].length);
@@ -1023,7 +1006,7 @@ function setFilters(values={}){
 function switchView(next){
  if(next!==view){badgePick='';clearEdition();if(next==='passport'||view==='passport')setFilters()}
  view=next;
- g('settings').hidden=true;g('config').textContent='Edit ranks';g('config').setAttribute('aria-expanded','false');
+ g('settings').hidden=true;g('config').textContent='Settings';g('config').setAttribute('aria-expanded','false');
  for(const id of ['overview','passport','details','fields'])g(id).hidden=id!==view;
  for(const b of panel.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(view===b.dataset.view));
  g('kind').hidden=view==='details'||view==='passport';g('year').hidden=view==='passport';
@@ -1075,7 +1058,7 @@ function details(base){
  return base.filter(r=>excluded?r.kind===excluded:(r.kind==='conf'||r.kind==='workshop')&&(!seriesPick||String(r.level)===seriesPick)&&(!awardFilter||r.award===awardFilter)&&(!track||r.track===track)&&(!format||r.forms.includes(format)));
 }
 function fieldPage(){
- const fieldVenues=Object.fromEntries(fields.map(f=>[f,labels.filter(n=>meta[n].area===f&&standardTier(n)!=="Off").sort((a,b)=>['S','A','B','C'].indexOf(rankOf(a))-['S','A','B','C'].indexOf(rankOf(b))||a.localeCompare(b))]));
+ const fieldVenues=Object.fromEntries(fields.map(f=>[f,labels.filter(n=>meta[n].area===f).sort((a,b)=>['S','A','B','C'].indexOf(rankOf(a))-['S','A','B','C'].indexOf(rankOf(b))||a.localeCompare(b))]));
  const q=g('fieldQuery').value.trim().toLowerCase(),list=g('fieldList');
  list.replaceChildren();
  const results=fields.filter(f=>[f,...fieldVenues[f]].join(' ').toLowerCase().includes(q));
@@ -1099,11 +1082,8 @@ function openSources(venue,info,rank){
  const modal=g('proof'),body=g('sources');
  g('venueTitle').textContent=venue+' · Lens '+rank;
  body.replaceChildren();
- const tags=LensAnalytics.snapshot(venue,threshold);
- const reason=((conferences[venue]&&threshold===0)||(journals[venue]&&journalMode==='balanced'))?LensAnalytics.explanation(venue):conferences[venue]?
-    modeNames[threshold]+' · '+LensAnalytics.hits(venue)+'/3 matches. Lens S requires '+threshold+' of 3. Each match counts once for ICORE A*, CCF A and CSRankings inclusion. Missing data adds no points.':
-    (journalMode==='previous'?'v4.4':'v4.3')+' · Historical journal tier '+standardTier(venue)+'.';
- const line=scoreCard(body,venue,info,rank,tags,reason);
+ const tags=LensAnalytics.snapshot(venue);
+ const line=scoreCard(body,venue,info,tags);
  if(info.omit)line('The Lens tier comes from the parent venue. This record does not receive a CCF badge.');
  if(tags.icore){
    const id='ACM MM|ACM RecSys|The Web Conference|S&P|SIGGRAPH Asia|IEEE VR|VIS|USENIX-ATC'.split('|').indexOf(venue);
@@ -1681,101 +1661,65 @@ async function save(obj){
 }
 options(g('editorField'),[['','All fields'],...fields]);
 g('editorField').onchange=editor;
-g('policy').value=String(threshold);
-g('policy').onchange=()=>{
- threshold=Number(g('policy').value);defaultFilter='';
- save({conferencePolicy43:threshold});
- if(!g('settings').hidden){g('changesOnly').checked=false;editor()}
- scan();
-};
-g('changesOnly').onchange=()=>{defaultFilter='';g('search').value='';g('editorField').value='';editor()};
-
 let defaultFilter='',catalogScope='conf';
-const activeCatalog=()=>labels.filter(k=>standardTier(k)!=='Off' && (catalogScope==='all'||(catalogScope==='journal'?!!journals[k]:!!conferences[k])));
+const activeCatalog=()=>labels.filter(k=>(catalogScope==='all'||(catalogScope==='journal'?!!journals[k]:!!conferences[k])));
 function clearEditorFilters(){
  defaultFilter='';
- g('changesOnly').checked=false;
+ 
  g('editorField').value='';
  g('search').value='';
 }
 for(const b of g('catalogTabs').querySelectorAll('button')){
  b.onclick=()=>{catalogScope=b.dataset.cat;clearEditorFilters();editor()};
 }
-g('journalPolicy').value=journalMode;
-g('journalPolicy').onchange=()=>{
- journalMode=g('journalPolicy').value;
- save({journalPolicy45:journalMode});
- defaultFilter='';g('changesOnly').checked=false;
- editor();scan();
-};
-function updateOverrides(){
- const venues=activeCatalog(),num=venues.filter(n=>ranks[n]).length;
- g('overrides').textContent=num?'With your overrides · '+['S','A','B','C','Off'].map(t=>t+' '+venues.filter(n=>rankOf(n)===t).length).join(' · '):'';
- g('overrides').hidden=!num;
-}
 function editor(){
  const catalog=activeCatalog();
- const delta=catalog.filter(k=>standardTier(k)!==previousTier(k));
  const conf=catalogScope==='conf',jrn=catalogScope==='journal';
- const base=conf?'v4.2 Strict':jrn?'v4.4':'v4.2 Strict + v4.4 journals';
- const name=conf?modeNames[threshold]:jrn?({balanced:'Balanced',previous:'Previous',legacy:'Legacy'}[journalMode]):'Combined';
  for(const b of g('catalogTabs').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.cat===catalogScope));
- const added=delta.filter(k=>previousTier(k)==='Off').length;
- g('rankSummary').textContent=name+' defaults · '+catalog.length+(conf?' conferences':jrn?' journals':' venues')+' · '+(delta.length-added)+' changes'+(added?' + '+added+' new':'')+' vs '+base;
- g('comparisonText').textContent='Show changes from '+base;
- g('balancedRules').hidden=jrn||threshold!==0;
- g('legacyRules').hidden=jrn||threshold===0;
- g('journalControls').hidden=conf;
+ g('rankSummary').textContent='Lens Ranking · '+catalog.length+(conf?' conferences':jrn?' journals':' venues');
+ g('conferenceInfo').hidden=jrn;
  g('journalInfo').hidden=conf;
- g('journalInfo').textContent=journalMode==='balanced'?'2021–2025 · 72 scored journals. Four editorial placements cover missing data. Personal ranks take priority.':'Historical defaults for the original 50 journals. New titles are disabled in this mode.';
  g('distBar').replaceChildren();g('distLegend').replaceChildren();
  for(const t of ['S','A','B','C']){
-   const size=catalog.filter(k=>standardTier(k)===t).length;
+   const size=catalog.filter(k=>rankOf(k)===t).length;
    const part=create('i');part.style.flex=String(size);part.className='dt'+t;g('distBar').append(part);
    const item=create('button');item.type='button';item.setAttribute('aria-pressed',String(defaultFilter===t));
    item.append(create('b',t+' · '+size),create('small',(100*size/catalog.length).toFixed(1)+'%'));
    item.onclick=()=>{defaultFilter=defaultFilter===t?'':t;g('search').value='';g('editorField').value='';editor();g('distLegend').querySelectorAll('button')[['S','A','B','C'].indexOf(t)].focus({preventScroll:true})};
    g('distLegend').append(item);
  }
- updateOverrides();
- g('changesOnly').disabled=delta.length===0;
-
  const q=g('search').value.toLowerCase().trim();
  g('list').replaceChildren();
  for(const name of catalog){
-   if(g('changesOnly').checked&&!delta.includes(name))continue;
-   if(defaultFilter&&standardTier(name)!==defaultFilter)continue;
+
+   if(defaultFilter&&rankOf(name)!==defaultFilter)continue;
    const type=journals[name]?'Journal':'Conference';
    const words=[name,meta[name].area,type,...(journals[name]||conferences[name])].join(' ');
    if((g('editorField').value&&g('editorField').value!==meta[name].area)||!words.toLowerCase().includes(q))continue;
-   const label=create('label'),copy=create('span',name),select=create('select');
-   const z=LensAnalytics.snapshot(name,threshold);
+   const label=create('div'),copy=create('span',name);label.className='venueRow';
+   const z=LensAnalytics.snapshot(name);
    copy.append(create('small',meta[name].area+' · '+type),create('small',[z.icore&&'ICORE '+z.icore,z.ccf&&'CCF '+z.ccf,z.cs&&'CSRankings',z.jcr&&'JCR '+z.jcr[0][1]].filter(Boolean).join(' · ')||'Local only'));
-   const standard=standardTier(name);
-   if(journals[name]&&journalMode==='balanced'&&LensAnalytics.explanation(name).includes('Editorial placement'))copy.append(create('small','Editorial placement · incomplete data'));
-   if(delta.includes(name))copy.append(create('small',previousTier(name)==='Off'?'New · '+standard:(journals[name]?'v4.4 · ':'v4.2 Strict · ')+previousTier(name)+' → '+standard));
-   if((threshold===0&&conferences[name])||(journalMode==='balanced'&&journals[name]))copy.title=LensAnalytics.explanation(name);
-   options(select,[['','Auto · '+standard],'S','A','B','C','Off']);select.value=ranks[name]||'';
-   select.setAttribute('aria-label','Rank for '+name);
-   select.onchange=()=>{if(select.value)ranks[name]=select.value;else delete ranks[name];save({myRanks:ranks});updateOverrides();scan()};
-   const see=create('button','View score ↗');see.className='see';see.type='button';
-   see.setAttribute('aria-label','View score for '+name);
+   const standard=rankOf(name);
+   if(journals[name]&&LensAnalytics.explanation(name).includes('Editorial placement'))copy.append(create('small','Editorial placement · incomplete data'));
+   copy.title=LensAnalytics.explanation(name);
+   const tier=create('b','Lens '+standard);tier.className='fixedTier';
+   const see=create('button','View rating ↗');see.className='see';see.type='button';
+   see.setAttribute('aria-label','View rating for '+name);
    see.onclick=e=>{e.preventDefault();e.stopPropagation();openSources(name,z,rankOf(name))};
    copy.append(see);
-   label.append(copy,select);g('list').append(label);
+   label.append(copy,tier);g('list').append(label);
  }
  if(!g('list').childElementCount)g('list').append(create('small','No matching venues. Clear the tier or search filters.'));
 }
 g('config').onclick=()=>{
  expand(true);g('settings').hidden=!g('settings').hidden;
  g('config').setAttribute('aria-expanded',String(!g('settings').hidden));
- g('config').textContent=g('settings').hidden?'Edit ranks':'Done';
+ g('config').textContent=g('settings').hidden?'Settings':'Done';
  if(!g('settings').hidden){if(g('kind').value==='journal')catalogScope='journal';
  else if(g('kind').value==='conf')catalogScope='conf';
- defaultFilter='';g('settings').scrollTop=0;g('changesOnly').checked=false;g('editorField').value=g('area').value;g('search').value='';editor()}
+ defaultFilter='';g('settings').scrollTop=0;g('editorField').value=g('area').value;g('search').value='';editor()}
 };
 g('search').oninput=editor;
-g('restore').onclick=()=>{ranks={};save({myRanks:ranks});editor();scan()};
 g('apply').onclick=()=>{aliases=g('alias').value.split(/[,，;；]/).map(s=>s.trim()).filter(Boolean);save({[aliasKey]:aliases});scan()};
 for(const k of ['initials','marks'])g(k).onchange=()=>{save({[k]:g(k).checked});scan()};
 // Use only Scholar's own pagination. A click stays pending until new papers arrive.

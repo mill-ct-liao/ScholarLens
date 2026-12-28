@@ -1,0 +1,470 @@
+{
+  "organization_logos": {
+    "AAAI": "https://aaai.org/wp-content/uploads/2024/03/AAAI-Logo-Title-White.png",
+    "ACL": "https://aclanthology.org/images/acl-logo.svg",
+    "ACM": "https://2026.eurosys.org/img/sponsors/ACM.svg",
+    "CCF": "https://ccf.org.cn/web/html4/images/logo_default.png?ttt=000000",
+    "Dagstuhl Publishing": "https://drops.dagstuhl.de/images/dagstuhl-publishing-logo-color-316x69.jpg",
+    "Elsevier": "https://icpr2026.org/Logos/elsevierLogo.png",
+    "EurAI": "https://webendpoint.eurai.org/uploads/eurai_logo_be5290fe94.png",
+    "Eurographics": "https://www.eg.org/wp/wp-content/uploads/2017/04/eglogo-e1493021033185.jpg",
+    "IACR": "https://www.iacr.org/img/logo/iacrlogo_small.png",
+    "IEEE": "https://2025.ieeeicassp.org/wp-content/themes/ieee-dci/images/logo-ieee.svg",
+    "INNS": "https://www.inns.org/assets/site/alt-logo.png",
+    "ISCB": "https://www.iscb.org/images/logos/logo.ISCB.Header.2022.png#joomlaImage://local-images/logos/logo.ISCB.Header.2022.png?width=150&height=84",
+    "PMLR": "https://proceedings.mlr.press/assets/images/logo-pmlr.svg",
+    "SIAM": "https://www.siam.org/media/gt1iexnw/2025-siam-annual-financial-report-1.pdf#page=1",
+    "Springer Nature": "https://icpr2026.org/Logos/logoSpringerNature.png"
+  },
+  "venue_to_organization_or_publisher": {
+    "ACM MM": [
+      "ACM"
+    ],
+    "ACM RecSys": [
+      "ACM"
+    ],
+    "ASIACRYPT": [
+      "IACR"
+    ],
+    "ASPLOS": [
+      "ACM"
+    ],
+    "Bioinformatics": [
+      "ISCB"
+    ],
+    "CAV": [
+      "Springer Nature"
+    ],
+    "CCS": [
+      "ACM"
+    ],
+    "CGF": [
+      "Eurographics"
+    ],
+    "CGO": [
+      "IEEE",
+      "ACM"
+    ],
+    "CHI": [
+      "ACM"
+    ],
+    "COLT": [
+      "PMLR"
+    ],
+    "CRYPTO": [
+      "IACR"
+    ],
+    "CSCW": [
+      "ACM"
+    ],
+    "CSUR": [
+      "ACM"
+    ],
+    "CoNEXT": [
+      "ACM"
+    ],
+    "CoNLL": [
+      "ACL"
+    ],
+    "Computational Linguistics": [
+      "ACL"
+    ],
+    "DAC": [
+      "IEEE",
+      "ACM"
+    ],
+    "DIS": [
+      "ACM"
+    ],
+    "DISC": [
+      "Dagstuhl Publishing"
+    ],
+    "DMKD": [
+      "Springer Nature"
+    ],
+    "EC": [
+      "ACM"
+    ],
+    "ECAI": [
+      "EurAI"
+    ],
+    "EMSOFT": [
+      "IEEE",
+      "ACM"
+    ],
+    "ESA": [
+      "Dagstuhl Publishing"
+    ],
+    "EUROCRYPT": [
+      "IACR"
+    ],
+    "FG": [
+      "IEEE"
+    ],
+    "FSE": [
+      "ACM"
+    ],
+    "HPCA": [
+      "IEEE"
+    ],
+    "HPDC": [
+      "ACM"
+    ],
+    "ICALP": [
+      "Dagstuhl Publishing"
+    ],
+    "ICDCS": [
+      "IEEE"
+    ],
+    "ICER": [
+      "ACM"
+    ],
+    "ICFP": [
+      "ACM"
+    ],
+    "ICMR": [
+      "ACM"
+    ],
+    "ICPC": [
+      "IEEE",
+      "ACM"
+    ],
+    "ICSE": [
+      "IEEE",
+      "ACM"
+    ],
+    "ICSME": [
+      "IEEE"
+    ],
+    "ICWSM": [
+      "AAAI"
+    ],
+    "IEA-AIE": [
+      "Springer Nature"
+    ],
+    "IEEE TCC": [
+      "IEEE"
+    ],
+    "IJCNN": [
+      "IEEE",
+      "INNS"
+    ],
+    "IJCV": [
+      "Springer Nature"
+    ],
+    "IMC": [
+      "ACM"
+    ],
+    "IMWUT": [
+      "ACM"
+    ],
+    "INFOCOM": [
+      "IEEE"
+    ],
+    "IPDPS": [
+      "IEEE"
+    ],
+    "ISCA": [
+      "IEEE",
+      "ACM"
+    ],
+    "ISIT": [
+      "IEEE"
+    ],
+    "ISMB": [
+      "ISCB"
+    ],
+    "ISSTA": [
+      "ACM"
+    ],
+    "IUI": [
+      "ACM"
+    ],
+    "JACM": [
+      "ACM"
+    ],
+    "JOC": [
+      "IACR"
+    ],
+    "JSAC": [
+      "IEEE"
+    ],
+    "LICS": [
+      "IEEE",
+      "ACM"
+    ],
+    "MICRO": [
+      "IEEE",
+      "ACM"
+    ],
+    "MLJ": [
+      "Springer Nature"
+    ],
+    "MSR": [
+      "IEEE",
+      "ACM"
+    ],
+    "MedIA": [
+      "Elsevier"
+    ],
+    "Middleware": [
+      "ACM"
+    ],
+    "MobiCom": [
+      "ACM"
+    ],
+    "MobiSys": [
+      "ACM"
+    ],
+    "NLPCC": [
+      "CCF"
+    ],
+    "Nature Machine Intelligence": [
+      "Springer Nature"
+    ],
+    "OOPSLA": [
+      "ACM"
+    ],
+    "PACLIC": [
+      "ACL"
+    ],
+    "PLDI": [
+      "ACM"
+    ],
+    "PODC": [
+      "ACM"
+    ],
+    "PODS": [
+      "ACM"
+    ],
+    "POMACS": [
+      "ACM"
+    ],
+    "POPL": [
+      "ACM"
+    ],
+    "PPoPP": [
+      "ACM"
+    ],
+    "PRICAI": [
+      "Springer Nature"
+    ],
+    "Pattern Recognition": [
+      "Elsevier"
+    ],
+    "RA-L": [
+      "IEEE"
+    ],
+    "RTAS": [
+      "IEEE"
+    ],
+    "SC": [
+      "IEEE",
+      "ACM"
+    ],
+    "SDM": [
+      "SIAM"
+    ],
+    "SICOMP": [
+      "SIAM"
+    ],
+    "SIGCOMM": [
+      "ACM"
+    ],
+    "SIGCSE": [
+      "ACM"
+    ],
+    "SIGGRAPH": [
+      "ACM"
+    ],
+    "SIGGRAPH Asia": [
+      "ACM"
+    ],
+    "SIGIR": [
+      "ACM"
+    ],
+    "SIGMETRICS": [
+      "ACM"
+    ],
+    "SLT": [
+      "IEEE"
+    ],
+    "SODA": [
+      "ACM",
+      "SIAM"
+    ],
+    "SOSP": [
+      "ACM"
+    ],
+    "STOC": [
+      "ACM"
+    ],
+    "SYSTOR": [
+      "ACM"
+    ],
+    "SenSys": [
+      "IEEE",
+      "ACM"
+    ],
+    "SoCG": [
+      "Dagstuhl Publishing"
+    ],
+    "TAC": [
+      "IEEE"
+    ],
+    "TACAS": [
+      "Springer Nature"
+    ],
+    "TACL": [
+      "ACL"
+    ],
+    "TACO": [
+      "ACM"
+    ],
+    "TALG": [
+      "ACM"
+    ],
+    "TALLIP": [
+      "ACM"
+    ],
+    "TBD": [
+      "IEEE"
+    ],
+    "TC": [
+      "IEEE"
+    ],
+    "TCAD": [
+      "IEEE"
+    ],
+    "TCBB": [
+      "IEEE"
+    ],
+    "TCC": [
+      "IACR"
+    ],
+    "TCSVT": [
+      "IEEE"
+    ],
+    "TCYB": [
+      "IEEE"
+    ],
+    "TDSC": [
+      "IEEE"
+    ],
+    "TEAC": [
+      "ACM"
+    ],
+    "TEC": [
+      "IEEE"
+    ],
+    "TECS": [
+      "ACM"
+    ],
+    "TIST": [
+      "ACM"
+    ],
+    "TIT": [
+      "IEEE"
+    ],
+    "TITS": [
+      "IEEE"
+    ],
+    "TKDD": [
+      "ACM"
+    ],
+    "TKDE": [
+      "IEEE"
+    ],
+    "TMC": [
+      "IEEE"
+    ],
+    "TOCE": [
+      "ACM"
+    ],
+    "TOCHI": [
+      "ACM"
+    ],
+    "TOCL": [
+      "ACM"
+    ],
+    "TOCS": [
+      "ACM"
+    ],
+    "TODS": [
+      "ACM"
+    ],
+    "TOG": [
+      "ACM"
+    ],
+    "TOIS": [
+      "ACM"
+    ],
+    "TOIT": [
+      "ACM"
+    ],
+    "TOMM": [
+      "ACM"
+    ],
+    "TOMS": [
+      "ACM"
+    ],
+    "TOPLAS": [
+      "ACM"
+    ],
+    "TOPS": [
+      "ACM"
+    ],
+    "TORS": [
+      "ACM"
+    ],
+    "TOS": [
+      "ACM"
+    ],
+    "TOSEM": [
+      "ACM"
+    ],
+    "TOSN": [
+      "ACM"
+    ],
+    "TPAMI": [
+      "IEEE"
+    ],
+    "TPDS": [
+      "IEEE"
+    ],
+    "TRO": [
+      "IEEE"
+    ],
+    "TSC": [
+      "IEEE"
+    ],
+    "TSE": [
+      "IEEE"
+    ],
+    "TVCG": [
+      "IEEE"
+    ],
+    "TWEB": [
+      "ACM"
+    ],
+    "ToN": [
+      "IEEE",
+      "ACM"
+    ],
+    "UIST": [
+      "ACM"
+    ],
+    "UbiComp": [
+      "ACM"
+    ],
+    "WINE": [
+      "Springer Nature"
+    ],
+    "WSDM": [
+      "ACM"
+    ],
+    "WebSci": [
+      "ACM"
+    ]
+  }
+}

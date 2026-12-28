@@ -1,0 +1,4 @@
+extension/** -text
+*.zip binary
+*.webp binary
+*.png binary
